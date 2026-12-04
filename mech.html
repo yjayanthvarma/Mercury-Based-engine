@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercury Vapour Engine | Educational Project</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--line:#263b57;--text:#eaf2ff;--muted:#a9bbd3;--gold:#e8b86a;--cyan:#42d7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+a{color:#8fe8ff}
+header{background:linear-gradient(135deg,#17283e,#34251b 75%,#0b1220);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:10;background:#0b1220f2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.navin{max-width:1180px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.1em;color:var(--gold)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:13px}
+nav a:hover{background:#263b57;color:white}
+.hero{text-align:center;padding:65px 20px 60px}
+.eyebrow,.kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(36px,7vw,66px);line-height:1.08;margin:12px 0;color:#fff1d7}
+.hero p{max-width:800px;margin:0 auto;color:var(--muted);font-size:18px}
+.wrap{max-width:1180px;margin:auto;padding:48px 20px}
+.section-head{margin-bottom:22px}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.2;margin:7px 0 10px}
+.lead{color:var(--muted);max-width:900px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#1a2a40,var(--panel));border:1px solid var(--line);border-radius:15px;padding:20px}
+.card h3{color:#f1cd91;margin:0 0 8px}
+.card p,.card li{color:var(--muted)}
+.emoji{font-size:38px;margin-bottom:8px}
+.tag{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.12em}
+.gallery-model{margin-top:22px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0b1220}
+.gallery-model iframe{display:block;width:100%;height:790px;border:0;background:#0b1220}
+.callout,.note{margin-top:16px;padding:15px 17px;border:1px solid #72502b;background:#332719;border-radius:10px;color:#ffdfb5;font-size:14px}
+.steps{counter-reset:step}
+.step{position:relative;padding-left:58px}
+.step:before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#21170b;font-weight:900}
+.timeline{border-left:2px solid #80613b;margin:18px 0 0 10px;padding-left:24px}
+.event{position:relative;padding-bottom:20px}
+.event:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.event strong{color:#f1cd91}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.member{padding:12px 14px;border:1px solid var(--line);background:var(--panel);border-radius:9px}
+.sources li{color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted)}
+@media(max-width:850px){.navin{align-items:flex-start;flex-direction:column}.gallery-model iframe{height:950px}}
+@media(max-width:520px){.wrap{padding:36px 16px}.hero{padding:48px 16px}.gallery-model iframe{height:1080px}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="navin">
+    <div class="brand">MERCURY VAPOUR ENGINE</div>
+    <nav aria-label="Main navigation">
+      <a href="#gallery">Gallery</a>
+      <a href="#introduction">Introduction</a>
+      <a href="#working">Working Process</a>
+      <a href="#applications">Applications</a>
+      <a href="#history">History</a>
+      <a href="#iks">IKS Integration</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</div>
+
+<header>
+  <div class="hero">
+    <div class="eyebrow">Interactive Engineering Project</div>
+    <h1>Mercury Vapour Engine</h1>
+    <p>An educational website exploring the historical mercury-steam power system, its thermodynamic principles, and its place in the development of electricity generation.</p>
+  </div>
+</header>
+
+<!-- 01 GALLERY -->
+<section class="wrap" id="gallery">
+  <div class="section-head">
+    <div class="kicker">01 / Gallery</div>
+    <h2>Interactive 3D Model</h2>
+    <p class="lead">Explore the supplied conceptual animation. Drag to rotate the model, scroll to zoom, and use the controls to pause the animation or show and hide labels.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card"><div class="tag">01 / HEAT INPUT</div><div class="emoji">🔥</div><h3>Boiler / Heater</h3><p>Represents the addition of thermal energy to the working-fluid cycle.</p></article>
+    <article class="card"><div class="tag">02 / POWER</div><div class="emoji">⚙️</div><h3>Turbine</h3><p>Represents the conversion of vapour energy into rotational mechanical energy.</p></article>
+    <article class="card"><div class="tag">03 / COOLING</div><div class="emoji">❄️</div><h3>Condenser</h3><p>Represents heat rejection and the return of vapour to liquid form.</p></article>
+    <article class="card"><div class="tag">04 / RETURN</div><div class="emoji">🔄</div><h3>Return Pipe</h3><p>Shows the conceptual return path that completes the simplified loop.</p></article>
+  </div>
+
+  <div class="gallery-model">
+    <iframe title="Interactive 3D Mercury Vapour Engine model" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Mercury Vapour Engine — 3D Educational Model&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#0b1220;--panel:#121e31;--line:#263b57;--text:#eaf2ff;--muted:#a9bbd3;--cyan:#42d7ff;--orange:#ff9b42}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px Segoe UI,Arial,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:#101a2b}
+h1{font-size:22px;margin:0 0 6px} header p{margin:0;color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;max-width:1400px;margin:auto}
+.stage,.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:min(70vh,650px);min-height:430px;touch-action:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line)}
+button{background:#203653;color:var(--text);border:1px solid #3c5b80;border-radius:8px;padding:9px 13px;cursor:pointer}
+button:hover{background:#2b4a70}.side{padding:16px}.side h2{font-size:16px;margin:0 0 10px}
+.side p,.side li{color:var(--muted);line-height:1.48;font-size:13px}
+.side ul{padding-left:18px}.key{display:flex;align-items:center;gap:8px;margin:9px 0;color:var(--muted);font-size:13px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.note{margin-top:14px;padding:11px;background:#332719;border:1px solid #72502b;border-radius:9px;color:#ffdfb5;font-size:12px;line-height:1.45}
+#status{color:#91e5ff;font-size:13px;padding:0 12px 12px}
+@media(max-width:850px){main{grid-template-columns:1fr}canvas{height:55vh;min-height:360px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;Mercury Vapour Engine — Interactive 3D Concept&lt;/h1&gt;
+&lt;p&gt;Educational animation of a closed Rankine-type cycle • Drag to rotate • Scroll to zoom&lt;/p&gt;
+&lt;/header&gt;
+&lt;main&gt;
+&lt;section class=&quot;stage&quot;&gt;
+&lt;canvas id=&quot;view&quot; aria-label=&quot;Animated 3D educational model&quot;&gt;&lt;/canvas&gt;
+&lt;div class=&quot;controls&quot;&gt;
+&lt;button id=&quot;toggle&quot;&gt;Pause animation&lt;/button&gt;&lt;button id=&quot;reset&quot;&gt;Reset view&lt;/button&gt;
+&lt;button id=&quot;labels&quot;&gt;Hide labels&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;status&quot;&gt;Cycle stage: Heat addition → expansion → condensation → pumping&lt;/div&gt;
+&lt;/section&gt;
+&lt;aside class=&quot;side&quot;&gt;
+&lt;h2&gt;How to read the model&lt;/h2&gt;
+&lt;p&gt;This is a conceptual visualization, not a build plan or a working-engine design.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;1. Heater / boiler:&lt;/b&gt; external heat is added to the sealed working-fluid loop.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;2. Turbine:&lt;/b&gt; expanding vapour is shown driving a rotor symbol.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;3. Condenser:&lt;/b&gt; heat is rejected so the vapour cools and condenses.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;4. Return pipe:&lt;/b&gt; the condensed working fluid travels back toward the boiler.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;key&quot;&gt;&lt;span class=&quot;dot&quot; style=&quot;background:#ff9b42&quot;&gt;&lt;/span&gt; Warm / high-temperature side&lt;/div&gt;
+&lt;div class=&quot;key&quot;&gt;&lt;span class=&quot;dot&quot; style=&quot;background:#42d7ff&quot;&gt;&lt;/span&gt; Cool / condensed side&lt;/div&gt;
+&lt;div class=&quot;key&quot;&gt;&lt;span class=&quot;dot&quot; style=&quot;background:#d7e2f1&quot;&gt;&lt;/span&gt; Sealed connecting loop&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;&lt;b&gt;Important safety note:&lt;/b&gt; Mercury is highly toxic. This animation is for classroom explanation only. Do not obtain, heat, handle, or build a mercury-based device. A safe physical demonstration should use a teacher-approved non-toxic model fluid or a simulated setup.&lt;/div&gt;
+&lt;h2 style=&quot;margin-top:18px&quot;&gt;Controls&lt;/h2&gt;
+&lt;p&gt;Drag the model to rotate it. Use the mouse wheel or trackpad to zoom. The moving markers show the conceptual direction of the cycle, not actual mercury particles.&lt;/p&gt;
+&lt;/aside&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(()=&gt;{
+const canvas=document.getElementById(&#x27;view&#x27;),ctx=canvas.getContext(&#x27;2d&#x27;);
+let W=900,H=600, yaw=-.55,pitch=.22,zoom=1.0, running=true, showLabels=true,t=0;
+const V=(x,y,z)=&gt;({x,y,z});
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(resize).observe(canvas);resize();
+function rot(p){let x=p.x*Math.cos(yaw)-p.z*Math.sin(yaw),z=p.x*Math.sin(yaw)+p.z*Math.cos(yaw);let y=p.y*Math.cos(pitch)-z*Math.sin(pitch);z=p.y*Math.sin(pitch)+z*Math.cos(pitch);return {x,y,z}}
+function proj(p){let q=rot(p),f=570*zoom/(q.z+8);return {x:W/2+q.x*f,y:H/2-q.y*f,z:q.z,f}}
+function line(points,color,width=5,dash=[]){ctx.beginPath();points.forEach((p,i)=&gt;{let q=proj(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap=&#x27;round&#x27;;ctx.lineJoin=&#x27;round&#x27;;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+function box3(c,s,color){let [x,y,z]=[c.x,c.y,c.z], [a,b,d]=s.map(v=&gt;v/2);
+let pts=[V(x-a,y-b,z-d),V(x+a,y-b,z-d),V(x+a,y+b,z-d),V(x-a,y+b,z-d),V(x-a,y-b,z+d),V(x+a,y-b,z+d),V(x+a,y+b,z+d),V(x-a,y+b,z+d)];
+let faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
+faces.map(f=&gt;f.map(i=&gt;proj(pts[i]))).sort((a,b)=&gt;a.reduce((s,p)=&gt;s+p.z,0)-b.reduce((s,p)=&gt;s+p.z,0)).forEach((f,i)=&gt;{ctx.beginPath();f.forEach((p,j)=&gt;j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=color;ctx.globalAlpha=.68;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=&#x27;#9bb2ce&#x27;;ctx.lineWidth=1.2;ctx.stroke()});
+}
+function cylinder(a,b,r,color){let A=proj(a),B=proj(b);ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.strokeStyle=color;ctx.lineWidth=Math.max(5,r*10*A.f);ctx.lineCap=&#x27;round&#x27;;ctx.stroke();ctx.beginPath();ctx.arc(A.x,A.y,Math.max(3,r*5*A.f),0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
+function sphere(p,r,color){let q=proj(p);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2,r*q.f),0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=&#x27;#e6f2ff&#x27;;ctx.lineWidth=1;ctx.stroke()}
+function text3(txt,p,color=&#x27;#edf5ff&#x27;){let q=proj(p);ctx.font=&#x27;600 13px Segoe UI,Arial&#x27;;ctx.textAlign=&#x27;center&#x27;;ctx.fillStyle=color;ctx.fillText(txt,q.x,q.y)}
+function pathPoint(u){ // closed rectangular loop in x-y plane
+const pts=[V(-2.5,-1.15,0),V(-2.5,1.15,0),V(-.5,1.15,0),V(1.8,1.15,0),V(2.5,.65,0),V(2.5,-.65,0),V(1.8,-1.15,0),V(-.5,-1.15,0)];
+let n=pts.length,scaled=u*n,i=Math.floor(scaled)%n,a=scaled-Math.floor(scaled),p=pts[i],q=pts[(i+1)%n];return V(p.x+(q.x-p.x)*a,p.y+(q.y-p.y)*a,0);
+}
+function draw(){
+ctx.clearRect(0,0,W,H);
+let grad=ctx.createRadialGradient(W*.5,H*.48,20,W*.5,H*.48,Math.max(W,H)*.7);grad.addColorStop(0,&#x27;#172b43&#x27;);grad.addColorStop(1,&#x27;#0d1727&#x27;);ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ctx.fillStyle=&#x27;#a9bbd3&#x27;;ctx.font=&#x27;12px Segoe UI&#x27;;ctx.textAlign=&#x27;left&#x27;;ctx.fillText(&#x27;CONCEPTUAL CLOSED WORKING-FLUID LOOP&#x27;,18,24);
+// pipe route
+const P=[V(-2.5,-1.15,0),V(-2.5,1.15,0),V(-.5,1.15,0),V(1.8,1.15,0),V(2.5,.65,0),V(2.5,-.65,0),V(1.8,-1.15,0),V(-.5,-1.15,0),V(-2.5,-1.15,0)];
+line(P.slice(0,6),&#x27;#d7e2f1&#x27;,8); // main loop up to the condenser side
+line(P.slice(5),&#x27;#d7e2f1&#x27;,4); // thinner return pipe from condenser side to boiler
+// equipment blocks
+box3(V(-2.5,1.15,0),[1.0,.85,.65],&#x27;#a64f26&#x27;); // heater
+box3(V(1.8,1.15,0),[1.0,.85,.65],&#x27;#285d86&#x27;); // turbine base
+box3(V(2.5,-1.15,0),[1.0,.85,.65],&#x27;#246b83&#x27;); // condenser
+// condenser cooling fins
+for(let i=-2;i&lt;=2;i++)line([V(2.5+i*.13,-1.48,.38),V(2.5+i*.13,-.82,.38)],&#x27;#72d9ef&#x27;,2);
+// turbine rotor
+let center=V(1.8,1.15,.42);sphere(center,.18,&#x27;#e9f3ff&#x27;);
+for(let i=0;i&lt;6;i++){let a=t*2+i*Math.PI/3;line([center,V(center.x+Math.cos(a)*.38,center.y+Math.sin(a)*.38,.42)],&#x27;#e9f3ff&#x27;,3)}
+// animated flow beads
+for(let i=0;i&lt;10;i++){let u=(t*.075+i/10)%1,p=pathPoint(u);sphere(p,.075,u&lt;.5?&#x27;#ffae56&#x27;:&#x27;#54dfff&#x27;)}
+if(showLabels){
+text3(&#x27;1  HEATER / BOILER&#x27;,V(-2.5,1.85,.2),&#x27;#ffc18b&#x27;);
+text3(&#x27;2  TURBINE&#x27;,V(1.8,1.85,.2),&#x27;#c6e9ff&#x27;);
+text3(&#x27;3  CONDENSER&#x27;,V(2.5,-1.85,.2),&#x27;#8beaff&#x27;);
+text3(&#x27;RETURN PIPE&#x27;,V(0,-1.65,.2),&#x27;#d3e3fa&#x27;);
+text3(&#x27;Heat in&#x27;,V(-3.25,.45,.1),&#x27;#ffb36b&#x27;);
+text3(&#x27;Power out&#x27;,V(2.75,.4,.5),&#x27;#fff0bd&#x27;);
+}
+// direction arrow at top
+line([V(-.3,1.15,.1),V(.05,1.15,.1)],&#x27;#ffbf73&#x27;,3);
+let q=proj(V(.05,1.15,.1));ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-8,q.y-5);ctx.lineTo(q.x-8,q.y+5);ctx.closePath();ctx.fillStyle=&#x27;#ffbf73&#x27;;ctx.fill();
+if(running)t+=.016;
+requestAnimationFrame(draw);
+}
+draw();
+let down=false,last=null;
+canvas.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{down=true;last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener(&#x27;pointermove&#x27;,e=&gt;{if(!down)return;let dx=e.clientX-last[0],dy=e.clientY-last[1];yaw+=dx*.008;pitch=Math.max(-1.1,Math.min(1.1,pitch+dy*.006));last=[e.clientX,e.clientY]});
+canvas.addEventListener(&#x27;pointerup&#x27;,()=&gt;down=false);canvas.addEventListener(&#x27;pointercancel&#x27;,()=&gt;down=false);
+canvas.addEventListener(&#x27;wheel&#x27;,e=&gt;{e.preventDefault();zoom=Math.max(.65,Math.min(1.7,zoom*(e.deltaY&gt;0?.92:1.08)))},{passive:false});
+document.getElementById(&#x27;toggle&#x27;).onclick=e=&gt;{running=!running;e.target.textContent=running?&#x27;Pause animation&#x27;:&#x27;Play animation&#x27;};
+document.getElementById(&#x27;reset&#x27;).onclick=()=&gt;{yaw=-.55;pitch=.22;zoom=1};
+document.getElementById(&#x27;labels&#x27;).onclick=e=&gt;{showLabels=!showLabels;e.target.textContent=showLabels?&#x27;Hide labels&#x27;:&#x27;Show labels&#x27;};
+})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" loading="eager" allow="fullscreen"></iframe>
+  </div>
+
+  <div class="callout"><b>Model limitation:</b> This supplied animation is a simplified closed-loop teaching model. The historical mercury-steam plant was a binary system with a mercury topping cycle and a separate steam cycle. The animation should not be interpreted as a detailed engineering drawing or an operating design.</div>
+</section>
+
+<!-- 02 INTRODUCTION -->
+<section class="wrap" id="introduction">
+  <div class="section-head">
+    <div class="kicker">02 / Introduction</div>
+    <h2>Introduction to the Mercury Vapour Engine</h2>
+    <p class="lead">The mercury vapour power system was a historical method of generating electricity. It used mercury in a high-temperature topping cycle together with a conventional steam cycle to improve the overall use of heat in a power station.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><h3>Basic Concept</h3><p>Heat was used to vaporise mercury. The expanding mercury vapour drove a turbine and transferred heat to a separate water-steam cycle.</p></article>
+    <article class="card"><h3>Binary Cycle</h3><p>The historical arrangement coupled two cycles: a mercury cycle operating at a higher temperature and a steam cycle that used heat rejected by the mercury cycle.</p></article>
+    <article class="card"><h3>Purpose</h3><p>The system was investigated to improve the efficiency of converting fuel energy into electric power.</p></article>
+  </div>
+</section>
+
+<!-- 03 WORKING PROCESS -->
+<section class="wrap" id="working">
+  <div class="section-head">
+    <div class="kicker">03 / Working Process</div>
+    <h2>Working Principle</h2>
+    <p class="lead">The historical plant is best understood as two linked thermodynamic cycles. The steps below summarise the energy conversion at a classroom level.</p>
+  </div>
+  <div class="grid steps">
+    <article class="card step"><h3>Heat Addition to Mercury</h3><p>Heat from the fuel-fired boiler vaporised the mercury in the high-temperature topping cycle.</p></article>
+    <article class="card step"><h3>Mercury Turbine Expansion</h3><p>The high-pressure mercury vapour expanded through a turbine, producing mechanical power.</p></article>
+    <article class="card step"><h3>Heat Transfer to Steam Cycle</h3><p>As mercury vapour condensed, its released heat was used to generate steam in a separate water-steam cycle.</p></article>
+    <article class="card step"><h3>Steam Turbine and Condensation</h3><p>The steam expanded through a steam turbine to produce additional power, then was condensed and returned within its own cycle.</p></article>
+  </div>
+  <div class="note"><b>Important distinction:</b> The four-step explanation above describes the historical binary concept. The interactive 3D animation in the Gallery is deliberately simplified and does not show both cycles separately.</div>
+</section>
+
+<!-- 04 APPLICATIONS -->
+<section class="wrap" id="applications">
+  <div class="section-head">
+    <div class="kicker">04 / Applications</div>
+    <h2>Applications and Engineering Relevance</h2>
+    <p class="lead">The documented historical application was stationary electric-power generation. The system is also useful today as a case study in thermodynamics and power-plant history.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="emoji">⚡</div><h3>Electricity Generation</h3><p>The Smithsonian records document mercury boiler units developed for electric power generation, including the commercial installation at South Meadow Station in Hartford, Connecticut.</p></article>
+    <article class="card"><div class="emoji">🏭</div><h3>Power-Plant Engineering</h3><p>The historical system demonstrates the use of a topping cycle, heat recovery, turbines, condensers and coupled thermodynamic cycles.</p></article>
+    <article class="card"><div class="emoji">📘</div><h3>Educational Study</h3><p>It provides a historical example for studying Rankine-cycle ideas, phase changes, energy conversion and engineering trade-offs.</p></article>
+  </div>
+  <div class="note"><b>Evidence note:</b> The sources listed here support stationary electric-power generation. They do not establish mercury-vapour engine use in ships, aircraft or satellites, so those should not be presented as documented applications.</div>
+</section>
+
+<!-- 05 HISTORY -->
+<section class="wrap" id="history">
+  <div class="section-head">
+    <div class="kicker">05 / History</div>
+    <h2>Historical Development</h2>
+    <p class="lead">The Smithsonian National Museum of American History's Emmet Mercury Boiler Records describe the development of mercury boiler units by General Electric engineer William Le Roy Emmet and their use by Hartford Electric Light Company.</p>
+  </div>
+  <div class="card">
+    <div class="timeline">
+      <div class="event"><strong>1923 — Dutch Point Experimental Unit</strong><p>An experimental mercury-steam generating unit was installed by Hartford Electric Light Company at Dutch Point, Connecticut.</p></div>
+      <div class="event"><strong>1927 — South Meadow Station Project</strong><p>Work began on the South Meadow Station commercial installation in Hartford, Connecticut. The design drew on information from the Dutch Point experimental unit.</p></div>
+      <div class="event"><strong>1928 — Commercial Operating Records</strong><p>The Smithsonian archive includes South Meadow Station operating records beginning in 1928 and identifies it as the first commercial mercury-boiler installation in the United States.</p></div>
+      <div class="event"><strong>1947–1949 — Replacement Unit</strong><p>The first commercial unit was taken out of service in 1947. A second unit was installed and put into use on January 1, 1949.</p></div>
+      <div class="event"><strong>1961 — Retirement</strong><p>The Smithsonian collection documents the later operation and removal of the mercury units; the second unit was retired in 1961.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IKS / MODERN CONTEXT -->
+<section class="wrap" id="iks">
+  <div class="section-head">
+    <div class="kicker">Additional Project Context</div>
+    <h2>IKS Integration and Modern Business Adaptation</h2>
+    <p class="lead">This section presents the project's proposed connection to traditional knowledge and modern research. It is a conceptual interpretation, not a claim that the historical mercury power plant originated from Rasa Yantra.</p>
+  </div>
+  <div class="card">
+    <p>The project explores a conceptual connection between Indian Knowledge Systems (IKS), the historical study of <i>Rasa Yantra</i>, and modern thermodynamic engineering. It uses this connection as a starting point for discussing how historical knowledge traditions can inspire questions for contemporary science and engineering.</p>
+    <p>In a modern energy-conversion concept, external heat can drive a working-fluid cycle, with expansion through a turbine producing mechanical energy that can be converted into electricity. A condenser rejects heat and returns the working fluid to the cycle.</p>
+    <p>Modern research would need to prioritise safe materials, suitable heat exchangers, monitoring and environmental protection. Because mercury is highly toxic, this educational project does not propose using mercury in a practical device. Any future concept should investigate safer alternatives and be assessed by qualified specialists.</p>
+    <p>The project demonstrates how historical study, cultural knowledge and modern engineering can be discussed together while keeping scientific evidence and conceptual inspiration clearly distinguished.</p>
+  </div>
+  <div class="grid" style="margin-top:15px">
+    <article class="card"><div class="emoji">📜</div><h3>Traditional Knowledge</h3><p>Exploring the project's IKS and Rasa Yantra inspiration as historical and cultural context.</p></article>
+    <article class="card"><div class="emoji">⚙️</div><h3>Modern Engineering</h3><p>Studying turbines, heat exchangers, monitoring systems and thermodynamic cycles at a conceptual level.</p></article>
+    <article class="card"><div class="emoji">🌱</div><h3>Responsible Innovation</h3><p>Prioritising non-mercury approaches, environmental responsibility and expert safety review.</p></article>
+  </div>
+  <div class="note"><b>Safety note:</b> Mercury is toxic and can harm human health. This website is for education only. Do not obtain, heat or handle mercury or attempt to build a mercury-based device.</div>
+</section>
+
+<!-- PROJECT TEAM -->
+<section class="wrap" id="team">
+  <div class="section-head"><div class="kicker">Project Credits</div><h2>Project Team</h2></div>
+  <div class="team">
+    <div class="member">D. Sai Manideep</div>
+    <div class="member">Y. Jayanth Varma</div>
+    <div class="member">G. Naga Venkat Sai</div>
+    <div class="member">J. Navadeep</div>
+    <div class="member">B. Ganesh</div>
+    <div class="member">I. Srinivasu</div>
+    <div class="member">T. Nikhil Sai</div>
+    <div class="member">K. Krishna</div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="wrap" id="sources">
+  <div class="section-head">
+    <div class="kicker">06 / References</div>
+    <h2>Sources and Further Reading</h2>
+    <p class="lead">The historical dates and documented applications are based on the Smithsonian archival record. The health and safety note is based on the World Health Organization.</p>
+  </div>
+  <div class="card sources">
+    <ol>
+      <li><b>Smithsonian National Museum of American History — Emmet Mercury Boiler Records.</b> Archival finding aid describing William Le Roy Emmet's mercury boiler units, the Dutch Point experimental unit, South Meadow Station and the later operating history.<br><a href="https://www.si.edu/object/archives/sova-nmah-ac-0968" target="_blank" rel="noopener">https://www.si.edu/object/archives/sova-nmah-ac-0968</a></li>
+      <li><b>Smithsonian Archives — Series 4: South Meadow Station Operational Records, 1928–1961.</b> Archival description of operational reports, inspection records, logbooks, photographs and drawings.<br><a href="https://sirismm.si.edu/EADpdfs/NMAH.AC.0968.pdf" target="_blank" rel="noopener">https://sirismm.si.edu/EADpdfs/NMAH.AC.0968.pdf</a></li>
+      <li><b>NASA Technical Reports Server.</b> Technical report concerning mercury binary power plants.<br><a href="https://ntrs.nasa.gov/api/citations/19750022576/downloads/19750022576.pdf" target="_blank" rel="noopener">https://ntrs.nasa.gov/api/citations/19750022576/downloads/19750022576.pdf</a></li>
+      <li><b>World Health Organization — Mercury and Health (24 October 2024).</b> Information about mercury exposure and its effects on human health.<br><a href="https://www.who.int/news-room/fact-sheets/detail/mercury-and-health" target="_blank" rel="noopener">https://www.who.int/news-room/fact-sheets/detail/mercury-and-health</a></li>
+    </ol>
+  </div>
+</section>
+
+<footer>Mercury Vapour Engine • Educational Project Website</footer>
+</body>
+</html>
